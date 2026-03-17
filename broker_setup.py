@@ -1,11 +1,11 @@
 import paho.mqtt.client as mqtt
 
 broker = "broker.hivemq.com"
-port = 1883  # Incorrect MQTT port should be (1883)
-
-def create_client(client_id):
+port = 1883 # Standard MQTT port for HiveMQ broker
+# This will allow to reuse this function to create  a publisher or subscriber
+def create_client(client_id): 
     client = mqtt.Client(client_id)
-    try:
+    try: # Allow us to catch errors preventing the application from not working if we run into an errror
         client.connect(broker, port)
         print("Connected successfully")
     except Exception as e:
