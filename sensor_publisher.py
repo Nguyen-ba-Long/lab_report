@@ -3,7 +3,13 @@ import random
 from mqtt.broker_setup import create_client  
 client = create_client("MotionSensor")
 while True:
-    # Randomly choose whether motion is detected or not
     motion = random.choice(["Motion", "None"])
-    # Randomly generate a temperature between 15°C and 20°C
+    temp = random.randint(15, 20)
 
+    # Publish motion status
+    client.publish("office/room1/motion", motion)
+    # Publish temperature as string
+    client.publish("office/room1/temp", temp) # Takes in a integer should be a string 
+
+    print(f"Published temperature = {temp}, Published Motion = {motion}")
+    time.sleep(6)
