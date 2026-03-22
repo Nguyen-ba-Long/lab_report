@@ -9,7 +9,7 @@ while True:
     # Publish motion status
     client.publish("office/room1/motion", motion)
     # Publish temperature as string
-    client.publish("office/room1/temp", temp) # Takes in a integer should be a string 
+    client.publish("office/room1/temp", str(temp)) # Fix temperature reading now published as a string
 
     print(f"Published temperature = {temp}, Published Motion = {motion}")
     time.sleep(6)
