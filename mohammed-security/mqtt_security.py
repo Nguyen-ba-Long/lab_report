@@ -20,6 +20,6 @@ def send_secure_message(topic, message):
     client.username_pw_set(username, password)
     client.on_connect = on_connect
     client.connect(broker, port)
-    client.publish(topic, messge)
+    client.publish(topic, message)
     client.disconnect()
     print(f"message sent to {topic}")
