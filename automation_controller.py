@@ -6,7 +6,7 @@ client = create_client("AutomationController")
 client.subscribe("office/room1/motion")
 client.subscribe("office/room1/temp")
 def on_message(client, userdata, msg):
-    topic = msg.topic             # The topic the message came from
+    topic = msg.topic.decode()           # Changed to decode to a string
     payload = msg.payload.  # Convert to bytes then to python string ###
     # Motion sensor handling
     if topic == "office/room1/motion":
@@ -14,13 +14,18 @@ def on_message(client, userdata, msg):
             print("Lights ON")
         else:
             print("Lights OFF")
-    # Temperature sensor handling
+
+    # Temperature sensor
     elif topic == "office/room1/temp":
         if float(payload) > 25:
             print("Cooling ON")
         else:
             print("Cooling OFF")
+            
 client.on_message = on_message
-# Start the MQTT loop to listen for incoming messages this means the connection between subscriber and broker stay live
+# Keep connection alive
 client.loop_start()
+# Prevent script from exiting
+while True:
+    time.sleep(1)
 
