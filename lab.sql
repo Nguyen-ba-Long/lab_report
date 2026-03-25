@@ -1,1 +1,1 @@
-SELECT * FROM "smart_office"
+SELECT * FROM "sensors_data"
