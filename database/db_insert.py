@@ -1,28 +1,60 @@
 import sqlite3
 
-# Connects to the database
-conn = sqlite3.connect('smart_office.db')
-cursor = conn.cursor()
+DB_NAME = "smart_office.db"
 
-# Template insert for temperature
-cursor.execute('''
-INSERT INTO temperature_readings (room, temperature)
-VALUES (?, ?)
-''', ('Office 1', 22.5))
+# helper to connect
+def get_connection():
+    conn = sqlite3.connect(DB_NAME)
+    cursor = conn.cursor()
+    return conn, cursor
 
-# Template insert for light
-cursor.execute('''
-INSERT INTO light_readings (room, light_level)
-VALUES (?, ?)
-''', ('Office 1', 300))
+def insert_temperature(temp, room="Office 1"):
+    conn, cursor = get_connection()
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS temperature_readings (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            room TEXT,
+            temperature REAL,
+            timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+        )
+    ''')
+    cursor.execute('''
+        INSERT INTO temperature_readings (room, temperature)
+        VALUES (?, ?)
+    ''', (room, temp))
+    conn.commit()
+    conn.close()
 
-# Template insert for occupancy
-cursor.execute('''
-INSERT INTO occupancy_readings (room, occupied)
-VALUES (?, ?)
-''', ('Office 1', True))
+def insert_light(light, room="Office 1"):
+    conn, cursor = get_connection()
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS light_readings (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            room TEXT,
+            light_level REAL,
+            timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+        )
+    ''')
+    cursor.execute('''
+        INSERT INTO light_readings (room, light_level)
+        VALUES (?, ?)
+    ''', (room, light))
+    conn.commit()
+    conn.close()
 
-conn.commit()
-conn.close()
-
-print("Sample data inserted!")
+def insert_occupancy(occupied, room="Office 1"):
+    conn, cursor = get_connection()
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS occupancy_readings (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            room TEXT,
+            occupied INTEGER,
+            timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+        )
+    ''')
+    cursor.execute('''
+        INSERT INTO occupancy_readings (room, occupied)
+        VALUES (?, ?)
+    ''', (room, int(occupied)))
+    conn.commit()
+    conn.close()
