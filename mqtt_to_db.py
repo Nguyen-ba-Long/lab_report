@@ -38,7 +38,7 @@ for topic in TOPICS:
 
 client.on_message = on_message
 
-print("MQTT → Database listener running...")
+print("MQTT -> Database listener running...")
 
 # Keep script alive
 while True:
