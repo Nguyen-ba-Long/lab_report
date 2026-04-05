@@ -16,6 +16,9 @@ import sys
 import os
 import time
 
+# ENSURE paho-mqtt VERSION 1 IS INSTALLED USING:
+    # pip install "paho-mqtt==1.6.1"
+
 # ── Resolve paths relative to this file ──────────────────────────────────────
 HERE    = os.path.dirname(os.path.abspath(__file__))
 ROOT    = os.path.join(HERE, "..")  # project root
