@@ -17,9 +17,14 @@ app.secret_key = "smart_office_secret_2025"
 # ── Database path ─────────────────────────────────────────────────────────────
 # Looks for the DB one level up (project root), then falls back to current dir
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "..", "database", "smart_office.db")
-if not os.path.exists(DB_PATH):
-    DB_PATH = os.path.join(BASE_DIR, "smart_office.db")
+_candidates = [
+    os.path.join(BASE_DIR, "smart_office.db"),
+    os.path.join(BASE_DIR, "backend",  "smart_office.db"),
+    os.path.join(BASE_DIR, "database", "smart_office.db"),
+    os.path.join(BASE_DIR, "smart_office.db"),
+]
+_existing = [p for p in _candidates if os.path.exists(p)]
+DB_PATH = max(_existing, key=os.path.getmtime)
 
 # ── Users (mirrors auth.py) ───────────────────────────────────────────────────
 USERS = {
