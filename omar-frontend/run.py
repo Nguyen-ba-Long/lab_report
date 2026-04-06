@@ -5,7 +5,8 @@ Place this in the frontend/ folder and run it to start everything at once.
 Starts:
   1. dummy_sensor.py      — publishes fake sensor data to MQTT
   2. mqtt_to_db.py        — receives MQTT messages and writes to the DB
-  3. app.py               — the Flask web dashboard
+  3. sensor_publisher.py  — publishes sensor info to MQTT client
+  4. app.py               — the Flask web dashboard
 
 Press Ctrl+C to shut everything down cleanly.
 """
