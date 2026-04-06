@@ -11,9 +11,9 @@ password = "securepass123"
 
 def on_connect(client, userdata, flags, rc):
     if rc == 0:
-        print("connected to mqtt broker")
+        print("connected to mqtt broker", flush=True)
     else:
-        print("connection failed")
+        print("connection failed", flush=True)
 
 def send_secure_message(topic, message):
     client = mqtt.Client()
@@ -22,4 +22,4 @@ def send_secure_message(topic, message):
     client.connect(broker, port)
     client.publish(topic, message)
     client.disconnect()
-    print(f"message sent to {topic}")
+    print(f"message sent to {topic}", flush=True)
