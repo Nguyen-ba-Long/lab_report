@@ -18,5 +18,5 @@ while True:
     client.publish("office/light", light)
     client.publish("office/occupancy", occupancy)
 
-    print(f"Published -> Temp: {temperature}, Light: {light}, Occupancy: {occupancy}")
+    print(f"Published -> Temp: {temperature}, Light: {light}, Occupancy: {occupancy}", flush=True)
     time.sleep(5)  # send every 5 seconds

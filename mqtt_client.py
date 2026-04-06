@@ -8,9 +8,9 @@ def create_client(client_id):
 
     try:
         client.connect(broker, port)
-        print("Connected successfully")
+        print("Connected successfully", flush=True)
     except Exception as e:
-        print("There was an error:", e)
+        print("There was an error:", e, flush=True)
 
     client.loop_start()
     return client
