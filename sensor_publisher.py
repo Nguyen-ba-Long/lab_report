@@ -9,5 +9,5 @@ while True:
     client.publish("office/motion", motion)
     # Publish temperature as string
     client.publish("office/temperature", str(temp)) # Fix temperature reading now published as a string
-    print(f"Published temperature = {temp}, Published Motion = {motion}")
+    print(f"Published temperature = {temp}, Published Motion = {motion}", flush=True)
     time.sleep(6)

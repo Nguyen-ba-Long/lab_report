@@ -11,16 +11,16 @@ def on_message(client, userdata, msg):
     # Motion sensor handling
     if topic == "office/room1/motion":
         if payload == "Motion":
-            print("Lights ON")
+            print("Lights ON", flush=True)
         else:
-            print("Lights OFF")
+            print("Lights OFF", flush=True)
 
     # Temperature sensor
     elif topic == "office/room1/temp":
         if float(payload) > 25:
-            print("Cooling ON")
+            print("Cooling ON", flush=True)
         else:
-            print("Cooling OFF")
+            print("Cooling OFF", flush=True)
             
 client.on_message = on_message
 # Keep connection alive

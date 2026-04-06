@@ -7,8 +7,8 @@ def create_client(client_id):
     client = mqtt.Client(client_id)
     try: # Allow us to catch errors preventing the application from not working if we run into an errror
         client.connect(broker, port)
-        print("Connected successfully")
+        print("Connected successfully", flush=True)
     except Exception as e:
-        print("There was an error:", e)
+        print("There was an error:", e, flush=True)
     client.loop_start()
     return client
