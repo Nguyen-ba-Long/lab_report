@@ -65,18 +65,18 @@ def stream_output(proc, name, color):
     for line in iter(proc.stdout.readline, b""):
         text = line.decode(errors="replace").rstrip()
         if text:
-            print(f"{color}[{name}]{RESET} {text}")
+            print(f"{color}[{name}]{RESET} {text}", flush=True)
     # If the process ends unexpectedly, flag it
     if proc.poll() is not None and proc.returncode != 0:
-        print(f"{RED}[{name}] exited with code {proc.returncode}{RESET}")
+        print(f"{RED}[{name}] exited with code {proc.returncode}{RESET}", flush=True)
 
 def start_processes():
     for p in PROCESSES:
         if not os.path.isdir(p["cwd"]):
-            print(f"{RED}[launcher] Directory not found: {p['cwd']} — skipping {p['name']}{RESET}")
+            print(f"{RED}[launcher] Directory not found: {p['cwd']} — skipping {p['name']}{RESET}", flush=True)
             continue
 
-        print(f"{BOLD}[launcher] Starting {p['name']}...{RESET}")
+        print(f"{BOLD}[launcher] Starting {p['name']}...{RESET}", flush=True)
 
         proc = subprocess.Popen(
             p["cmd"],
@@ -99,21 +99,21 @@ def start_processes():
         time.sleep(1.5)
 
 def shutdown():
-    print(f"\n{BOLD}[launcher] Shutting down...{RESET}")
+    print(f"\n{BOLD}[launcher] Shutting down...{RESET}", flush=True)
     for proc in running_procs:
         if proc.poll() is None:   # still running
             proc.terminate()
-    # Give them a moment; force-kill anything still alive
+    # Give them a moment force-kill anything still alive
     time.sleep(2)
     for proc in running_procs:
         if proc.poll() is None:
             proc.kill()
-    print(f"{BOLD}[launcher] All processes stopped.{RESET}")
+    print(f"{BOLD}[launcher] All processes stopped.{RESET}", flush=True)
 
 if __name__ == "__main__":
-    print(f"\n{BOLD}=== Smart Office Launcher ==={RESET}")
-    print("Starting all components. Open http://localhost:5000 once Flask is ready.")
-    print("Press Ctrl+C to stop everything.\n")
+    print(f"\n{BOLD}=== Smart Office Launcher ==={RESET}", flush=True)
+    print("Starting all components. Open http://localhost:5000 once Flask is ready.", flush=True)
+    print("Press Ctrl+C to stop everything.\n", flush=True)
 
     try:
         start_processes()

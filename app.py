@@ -201,5 +201,5 @@ def api_live():
 
 
 if __name__ == "__main__":
-    print(f"Using database: {os.path.abspath(DB_PATH)}")
+    print(f"Using database: {os.path.abspath(DB_PATH)}", flush=True)
     app.run(debug=True, port=5000)
