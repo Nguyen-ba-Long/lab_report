@@ -13,7 +13,7 @@ def on_message(client, userdata, msg):
           value = sensor_value
      )
 
-     print(f"Topic: {msg.topic} | Data stored: {sensor_value}")
+     print(f"Topic: {msg.topic} | Data stored: {sensor_value}", flush=True)
 
 client = mqtt.Client()
 

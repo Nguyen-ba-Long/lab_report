@@ -14,7 +14,7 @@ def create_schema():
           location TEXT NOT NULL
      );
                     """)
-     print("Table 'sensors' created successfully.")
+     print("Table 'sensors' created successfully.", flush=True)
 # this data comes from which sensor and how that sensor changes in real time.
      cursor.execute("""
      CREATE TABLE IF NOT EXISTS sensor_data (
@@ -26,7 +26,7 @@ def create_schema():
      );
                     """)
      
-     print("Table 'sensor_data created successfully.")
+     print("Table 'sensor_data created successfully.", flush=True)
 # the state of the control devices is related to the measured sensor values.
      cursor.execute("""
      CREATE TABLE IF NOT EXISTS devices (
@@ -39,7 +39,7 @@ def create_schema():
 
                     """)
      
-     print("Table 'devices' created successfully.")
+     print("Table 'devices' created successfully.", flush=True)
 # data on the changing states of devices in real time.
      cursor.execute("""
           CREATE TABLE IF NOT EXISTS "automation_logs" (
@@ -51,10 +51,10 @@ def create_schema():
      );
                     """)
      
-     print("Table 'automation_logs' created successfully.")
+     print("Table 'automation_logs' created successfully.", flush=True)
 
      conn.commit()
      conn.close()
-     print("database created successfully")
+     print("database created successfully", flush=True)
 if __name__ == "__main__":
      create_schema()

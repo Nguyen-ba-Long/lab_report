@@ -18,7 +18,7 @@ def add_sensor(sensor_type, location):
      )
 
      conn.commit()
-     print(f"Added sensor: {sensor_type} in {location}")
+     print(f"Added sensor: {sensor_type} in {location}", flush=True)
      conn.close()
 
 def insert_sensor_data(sensor_id, value):
@@ -32,7 +32,7 @@ def insert_sensor_data(sensor_id, value):
      )
 
      conn.commit()
-     print(f"Added sensor_data: {sensor_id} with {value}")
+     print(f"Added sensor_data: {sensor_id} with {value}", flush=True)
      conn.close()
 
 def get_latest_data(sensor_id):
