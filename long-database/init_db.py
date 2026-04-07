@@ -6,10 +6,11 @@ import sqlite3
 def create_schema():
      conn = sqlite3.connect("smart_office.db")
      cursor = conn.cursor()
+     conn.execute ("PRAGMA foreign_keys = ON")
 # information about tracking sensors.
      cursor.execute("""
      CREATE TABLE IF NOT EXISTS sensors (
-          id INTEGER PRIMARY KEY,
+          id INTEGER PRIMARY KEY NOT NULL,
           sensor_type TEXT NOT NULL,
           location TEXT NOT NULL
      );
@@ -18,8 +19,8 @@ def create_schema():
 # this data comes from which sensor and how that sensor changes in real time.
      cursor.execute("""
      CREATE TABLE IF NOT EXISTS sensor_data (
-          id INTEGER PRIMARY KEY,
-          sensor_id INTEGER,
+          id INTEGER PRIMARY KEY NOT NULL,
+          sensor_id INTEGER NOT NULL,
           value REAL,
           timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
           FOREIGN KEY (sensor_id) REFERENCES sensors(id)
@@ -30,7 +31,7 @@ def create_schema():
 # the state of the control devices is related to the measured sensor values.
      cursor.execute("""
      CREATE TABLE IF NOT EXISTS devices (
-          id INTEGER PRIMARY KEY,
+          id INTEGER PRIMARY KEY NOT NULL,
           name TEXT NOT NULL,
           type TEXT,
           location TEXT,
@@ -43,8 +44,8 @@ def create_schema():
 # data on the changing states of devices in real time.
      cursor.execute("""
           CREATE TABLE IF NOT EXISTS "automation_logs" (
-          log_id INTEGER PRIMARY KEY,
-          device_id INTEGER,
+          log_id INTEGER PRIMARY KEY NOT NULL,
+          device_id INTEGER NOT NULL,
           action TEXT,
           timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
           FOREIGN KEY (device_id) REFERENCES devices(id)
