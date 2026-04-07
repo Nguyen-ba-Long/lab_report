@@ -1,7 +1,9 @@
-from db_manage import insert_sensor_data
+from db_manage import *
 
-insert_sensor_data(1,25.6)
-insert_sensor_data(1,26.2)
-insert_sensor_data(1,27.1)
+add_sensor("temperature", "room 1")
+add_devices("AC", "cooling", "room 1")
 
-print("Data inserted", flush=True)
+insert_sensor_data(1,32.1)
+
+data = get_latest_data(1)
+print("Latest:", data, flush=True)
