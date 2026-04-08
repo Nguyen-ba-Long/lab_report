@@ -10,6 +10,9 @@ import hashlib
 import sqlite3
 from datetime import datetime
 from flask import Flask, render_template, redirect, url_for, request, session, jsonify
+import sys
+sys.path.append(os.path.abspath("../mohammed-security"))
+import auth
 
 app = Flask(__name__)
 app.secret_key = "smart_office_secret_2025"
@@ -17,14 +20,10 @@ app.secret_key = "smart_office_secret_2025"
 # ── Database path ─────────────────────────────────────────────────────────────
 # Looks for the DB one level up (project root), then falls back to current dir
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "..", "backend", "smart_office.db")
+DB_PATH = os.path.join(BASE_DIR, "..", "tom-backend", "smart_office.db")
 
 # ── Users (mirrors auth.py) ───────────────────────────────────────────────────
-USERS = {
-    "admin":  {"password": hashlib.sha256("admin123".encode()).hexdigest(), "role": "admin"},
-    "staff1": {"password": hashlib.sha256("staff123".encode()).hexdigest(), "role": "staff"},
-    "staff2": {"password": hashlib.sha256("staff456".encode()).hexdigest(), "role": "staff"},
-}
+USERS = auth.USERS
 
 # ── Door permissions (mirrors door_access.py) ─────────────────────────────────
 DOOR_PERMISSIONS = {
@@ -201,5 +200,5 @@ def api_live():
 
 
 if __name__ == "__main__":
-    print(f"Using database: {os.path.abspath(DB_PATH)}", flush=True)
+    print(f"Using database: {os.path.abspath(DB_PATH)}")
     app.run(debug=True, port=5000)
