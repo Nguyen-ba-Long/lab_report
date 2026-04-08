@@ -32,19 +32,19 @@ PROCESSES = [
     {
         "name":   "Sensor (dummy_sensor)",
         "cmd":    [PYTHON, "dummy_sensor.py"],
-        "cwd":    os.path.join(ROOT, "backend"),
+        "cwd":    os.path.join(ROOT, "tom-backend"),
         "color":  "\033[94m",   # blue
     },
     {
         "name":   "MQTT→DB (mqtt_to_db)",
         "cmd":    [PYTHON, "mqtt_to_db.py"],
-        "cwd":    os.path.join(ROOT, "backend"),
+        "cwd":    os.path.join(ROOT, "tom-backend"),
         "color":  "\033[92m",   # green
     },
     {
         "name":   "Sensor Publisher",
         "cmd":    [PYTHON, "sensor_publisher.py"],
-        "cwd":    os.path.join(ROOT, "sensor"),
+        "cwd":    os.path.join(ROOT, "yuvraj-sensor"),
         "color":  "\033[35m",   # purple
     },
     {
