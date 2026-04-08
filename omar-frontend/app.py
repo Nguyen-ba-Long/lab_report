@@ -13,6 +13,7 @@ from flask import Flask, render_template, redirect, url_for, request, session, j
 import sys
 sys.path.append(os.path.abspath("../mohammed-security"))
 import auth
+import door_access as da
 
 app = Flask(__name__)
 app.secret_key = "smart_office_secret_2025"
@@ -26,12 +27,7 @@ DB_PATH = os.path.join(BASE_DIR, "..", "tom-backend", "smart_office.db")
 USERS = auth.USERS
 
 # ── Door permissions (mirrors door_access.py) ─────────────────────────────────
-DOOR_PERMISSIONS = {
-    "main_entrance": ["admin", "staff"],
-    "server_room":   ["admin"],
-    "office":        ["admin", "staff"],
-    "managers_room": ["admin"],
-}
+DOOR_PERMISSIONS = da.door_permissions
 
 # ── DB helpers ────────────────────────────────────────────────────────────────
 def get_db():
