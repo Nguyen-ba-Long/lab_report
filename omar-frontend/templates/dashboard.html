@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Smart Office{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-sub">Live sensor readings &amp; system status</p>
+  </div>
+  <div class="refresh-info">
+    <span class="pulse-dot"></span>
+    <span id="last-refresh" class="mono-text">auto-refresh on</span>
+  </div>
+</div>
+
+{# ── Sensor reading cards ───────────────────────────────────────────────── #}
+<section class="cards-grid">
+
+  {# Temperature #}
+  <div class="sensor-card" id="card-temp">
+    <div class="card-label">Temperature</div>
+    <div class="card-value" id="val-temp">
+      {% if latest_temp %}
+        {{ latest_temp['temperature'] }} <span class="card-unit">°C</span>
+      {% elif latest_sensor %}
+        {{ latest_sensor['value'] }} <span class="card-unit">raw</span>
+      {% else %}
+        — <span class="card-unit">no data</span>
+      {% endif %}
+    </div>
+    <div class="card-meta">
+      {% if latest_temp %}
+        {{ latest_temp['room'] }} · {{ latest_temp['timestamp'][:16] }}
+      {% elif latest_sensor %}
+        {{ latest_sensor['timestamp'][:16] }}
+      {% else %}
+        Awaiting sensor data
+      {% endif %}
+    </div>
+    <div class="card-icon">🌡</div>
+  </div>
+
+  {# Light level #}
+  <div class="sensor-card" id="card-light">
+    <div class="card-label">Light Level</div>
+    <div class="card-value" id="val-light">
+      {% if latest_light %}
+        {{ latest_light['light_level'] }} <span class="card-unit">lux</span>
+      {% else %}
+        — <span class="card-unit">no data</span>
+      {% endif %}
+    </div>
+    <div class="card-meta">
+      {% if latest_light %}
+        {{ latest_light['room'] }} · {{ latest_light['timestamp'][:16] }}
+      {% else %}
+        Awaiting sensor data
+      {% endif %}
+    </div>
+    <div class="card-icon">💡</div>
+  </div>
+
+  {# Occupancy #}
+  <div class="sensor-card {% if latest_occupancy and latest_occupancy['occupied'] == 1 %}card-occupied{% endif %}" id="card-occupancy">
+    <div class="card-label">Occupancy</div>
+    <div class="card-value" id="val-occupancy">
+      {% if latest_occupancy %}
+        {% if latest_occupancy['occupied'] == 1 %}
+          <span class="status-occupied">Occupied</span>
+        {% else %}
+          <span class="status-empty">Empty</span>
+        {% endif %}
+      {% else %}
+        — <span class="card-unit">no data</span>
+      {% endif %}
+    </div>
+    <div class="card-meta">
+      {% if latest_occupancy %}
+        {{ latest_occupancy['room'] }} · {{ latest_occupancy['timestamp'][:16] }}
+      {% else %}
+        Awaiting sensor data
+      {% endif %}
+    </div>
+    <div class="card-icon">🧑‍💼</div>
+  </div>
+
+  {# MQTT broker status — always shown #}
+  <div class="sensor-card card-status">
+    <div class="card-label">MQTT Broker</div>
+    <div class="card-value"><span class="status-online">Online</span></div>
+    <div class="card-meta">broker.hivemq.com : 1883</div>
+    <div class="card-icon">📡</div>
+  </div>
+
+</section>
+
+{# ── Two-column section: sensor log + devices ─────────────────────────────── #}
+<section class="two-col">
+
+  {# Sensor data log #}
+  <div class="panel">
+    <div class="panel-header">
+      <span class="panel-title">Recent Sensor Readings</span>
+      <span class="panel-badge">{{ recent_sensor_data|length }} records</span>
+    </div>
+
+    {% if recent_sensor_data %}
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Value</th>
+          <th>Sensor type</th>
+          <th>Location</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in recent_sensor_data %}
+        <tr>
+          <td class="mono-text">{{ row['value'] }}</td>
+          <td>{{ row['sensor_type'] or '—' }}</td>
+          <td>{{ row['location'] or '—' }}</td>
+          <td class="mono-text muted">{{ row['timestamp'][:16] if row['timestamp'] else '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% elif temp_history %}
+    {# Fallback: temperature_readings table #}
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Room</th>
+          <th>Temperature (°C)</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in temp_history %}
+        <tr>
+          <td>{{ row['room'] }}</td>
+          <td class="mono-text">{{ row['temperature'] }}</td>
+          <td class="mono-text muted">{{ row['timestamp'][:16] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% else %}
+    <div class="empty-state">No sensor data yet. Start <code>dummy_sensor.py</code> or <code>sensor-publisher.py</code> to begin publishing.</div>
+    {% endif %}
+  </div>
+
+  {# Devices + automation logs #}
+  <div class="panel-stack">
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Devices</span>
+        <span class="panel-badge">{{ devices|length }}</span>
+      </div>
+
+      {% if devices %}
+      <div class="device-list">
+        {% for d in devices %}
+        <div class="device-row">
+          <span class="device-name">{{ d['devices_name'] or d['name'] or 'Device ' ~ loop.index }}</span>
+          <span class="device-status {{ 'on' if d['status'] == 'ON' else 'off' }}">
+            {{ d['status'] or 'OFF' }}
+          </span>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">No devices registered yet.</div>
+      {% endif %}
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Automation Logs</span>
+        <span class="panel-badge">{{ logs|length }}</span>
+      </div>
+
+      {% if logs %}
+      <div class="log-list">
+        {% for log in logs %}
+        <div class="log-row">
+          <span class="log-action">{{ log['action'] }}</span>
+          <span class="log-time mono-text muted">{{ (log['timastamp'] or '')[:16] }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">No automation events logged yet.</div>
+      {% endif %}
+    </div>
+
+  </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Auto-refresh sensor cards every 10 seconds via the /api/live endpoint
+  async function refreshReadings() {
+    try {
+      const res  = await fetch("/api/live");
+      const data = await res.json();
+
+      if (data.temperature) {
+        document.getElementById("val-temp").innerHTML =
+          data.temperature.temperature + ' <span class="card-unit">°C</span>';
+      }
+      if (data.light) {
+        document.getElementById("val-light").innerHTML =
+          data.light.light_level + ' <span class="card-unit">lux</span>';
+      }
+      if (data.occupancy !== undefined && data.occupancy !== null) {
+        const occ = data.occupancy.occupied;
+        document.getElementById("val-occupancy").innerHTML =
+          occ ? '<span class="status-occupied">Occupied</span>'
+               : '<span class="status-empty">Empty</span>';
+      }
+
+      document.getElementById("last-refresh").textContent =
+        "refreshed " + data.timestamp;
+
+    } catch (e) {
+      console.warn("Refresh failed:", e);
+    }
+  }
+
+  setInterval(refreshReadings, 10000);
+</script>
+{% endblock %}

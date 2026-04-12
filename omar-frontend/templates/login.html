@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Smart Office</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body class="login-body">
+
+  <div class="login-wrapper">
+    <div class="login-left">
+      <div class="login-brand">
+        <span class="brand-icon">◈</span>
+        <h1 class="brand-name">SmartOffice</h1>
+      </div>
+      <p class="login-tagline">Building Intelligence System</p>
+      <div class="login-stats">
+        <div class="stat-item">
+          <span class="stat-num">4</span>
+          <span class="stat-label">Rooms monitored</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Sensor types</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">MQTT</span>
+          <span class="stat-label">Protocol</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-right">
+      <div class="login-card">
+        <h2 class="login-title">Sign in</h2>
+        <p class="login-sub">Access to the office control panel</p>
+
+        {% if error %}
+        <div class="login-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('login') }}" class="login-form">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="e.g. admin"
+              autocomplete="username"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <button type="submit" class="login-btn">Sign in →</button>
+        </form>
+
+        <p class="login-hint">Demo accounts: <code>admin / admin123</code> &nbsp;|&nbsp; <code>staff1 / staff123</code></p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
