@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Door Access — Smart Office{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Door Access</h1>
+    <p class="page-sub">Role-based access control for office zones</p>
+  </div>
+  <div class="role-badge-large {{ role }}">
+    Logged in as <strong>{{ username }}</strong> ({{ role }})
+  </div>
+</div>
+
+<section class="two-col">
+
+  {# Access request form #}
+  <div class="panel">
+    <div class="panel-header">
+      <span class="panel-title">Request Access</span>
+    </div>
+    <form method="POST" action="{{ url_for('door_access') }}" class="door-form">
+      <p class="form-hint">Select a door to attempt entry. Access is determined by your role.</p>
+
+      <div class="door-options">
+        {% for door, allowed_roles in door_permissions.items() %}
+        <label class="door-option {% if role in allowed_roles %}door-allowed{% else %}door-denied{% endif %}">
+          <input type="radio" name="door" value="{{ door }}" required />
+          <div class="door-info">
+            <span class="door-name">{{ door.replace('_', ' ').title() }}</span>
+            <span class="door-roles">Allowed: {{ allowed_roles | join(', ') }}</span>
+          </div>
+          <span class="door-indicator">
+            {% if role in allowed_roles %}✓{% else %}✕{% endif %}
+          </span>
+        </label>
+        {% endfor %}
+      </div>
+
+      <button type="submit" class="login-btn door-btn">Request Access →</button>
+    </form>
+  </div>
+
+  {# Result + permissions matrix #}
+  <div class="panel-stack">
+
+    {% if result %}
+    <div class="panel access-result {% if result.granted %}result-granted{% else %}result-denied{% endif %}">
+      <div class="result-icon">{% if result.granted %}✓{% else %}✕{% endif %}</div>
+      <div class="result-text">
+        <strong>{{ result.username }}</strong>
+        {% if result.granted %}
+          was <span class="granted-text">granted</span> access to
+        {% else %}
+          was <span class="denied-text">denied</span> access to
+        {% endif %}
+        <strong>{{ result.door.replace('_', ' ').title() }}</strong>
+      </div>
+      <div class="result-sub mono-text">Access event written to access_log.txt</div>
+    </div>
+    {% endif %}
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Permissions Matrix</span>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Door</th>
+            <th>Admin</th>
+            <th>Staff</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for door, allowed_roles in door_permissions.items() %}
+          <tr>
+            <td>{{ door.replace('_', ' ').title() }}</td>
+            <td class="center-cell">
+              {% if 'admin' in allowed_roles %}<span class="tick">✓</span>{% else %}<span class="cross">✕</span>{% endif %}
+            </td>
+            <td class="center-cell">
+              {% if 'staff' in allowed_roles %}<span class="tick">✓</span>{% else %}<span class="cross">✕</span>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</section>
+
+{% endblock %}
